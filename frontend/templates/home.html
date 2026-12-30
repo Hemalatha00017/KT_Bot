@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+{% block title %}KT Chatbot — Home{% endblock %}
+
+{% block content %}
+<div class="kt-page">
+  <div class="kt-page-inner">
+
+    <div class="kt-panel">
+
+      <!-- Hero -->
+      <div class="hero-block mb-4">
+        <div class="hero-icon"><i class="bi bi-play-circle-fill"></i></div>
+        <div>
+          <h1 class="kt-page-title">Knowledge Transfer Chatbot</h1>
+          <p class="kt-page-subtitle">Ask questions from your KT recordings — no rewatching required.</p>
+        </div>
+      </div>
+
+      <!-- Stats -->
+      <div class="kt-stat-grid">
+        <div class="kt-stat-card">
+          <div class="kt-stat-icon blue"><i class="bi bi-camera-video"></i></div>
+          <div class="kt-stat-value" id="stat-total">—</div>
+          <div class="kt-stat-label">Recordings</div>
+        </div>
+        <div class="kt-stat-card">
+          <div class="kt-stat-icon green"><i class="bi bi-check-circle"></i></div>
+          <div class="kt-stat-value" id="stat-processed">—</div>
+          <div class="kt-stat-label">Processed</div>
+        </div>
+        <div class="kt-stat-card">
+          <div class="kt-stat-icon amber"><i class="bi bi-collection"></i></div>
+          <div class="kt-stat-value" id="stat-chunks">—</div>
+          <div class="kt-stat-label">Knowledge chunks</div>
+        </div>
+        <div class="kt-stat-card">
+          <div class="kt-stat-icon red"><i class="bi bi-exclamation-triangle"></i></div>
+          <div class="kt-stat-value" id="stat-failed">—</div>
+          <div class="kt-stat-label">Failed</div>
+        </div>
+      </div>
+
+      <!-- How it works -->
+      <div class="kt-card mb-4">
+        <h2 class="kt-section-title">How it works</h2>
+        <p class="kt-section-subtitle">Four automated steps turn raw recordings into a searchable AI knowledge base.</p>
+        <div class="row g-3">
+          {% set steps = [
+            ("bi-cloud-upload",   "blue",  "1. Upload recordings",   "Drop mp4, mkv, avi, or mov files. Multiple files supported."),
+            ("bi-soundwave",      "amber", "2. Audio & transcription","Whisper AI extracts and transcribes speech with timestamps."),
+            ("bi-diagram-3",      "green", "3. Chunk & embed",        "Text split into 500-word chunks, stored as searchable vectors."),
+            ("bi-chat-dots-fill", "blue",  "4. Ask questions",        "Semantic search finds relevant chunks. GPT-5 synthesises the answer.")
+          ] %}
+          {% for icon, color, title, desc in steps %}
+          <div class="col-12 col-md-6">
+            <div class="kt-step-card">
+              <div class="kt-step-icon {{ color }}"><i class="bi {{ icon }}"></i></div>
+              <div>
+                <div style="font-weight:700;font-size:.92rem;color:#fff;margin-bottom:4px">{{ title }}</div>
+                <div style="font-size:.85rem;color:var(--muted-hi);line-height:1.6">{{ desc }}</div>
+              </div>
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+
+      <!-- CTA -->
+      <div class="d-flex gap-3 flex-wrap">
+        <a href="/upload" class="btn-kt-primary"><i class="bi bi-cloud-upload"></i> Upload a recording</a>
+        <a href="/chat"   class="btn-kt-ghost"><i class="bi bi-chat-dots"></i> Open chat</a>
+      </div>
+
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+async function loadStats() {
+  try {
+    const d = await fetch("/api/status/stats").then(r => r.json());
+    document.getElementById("stat-total").textContent     = d.total_recordings     ?? 0;
+    document.getElementById("stat-processed").textContent = d.processed_recordings ?? 0;
+    document.getElementById("stat-chunks").textContent    = d.total_chunks         ?? 0;
+    document.getElementById("stat-failed").textContent    = d.failed_recordings    ?? 0;
+  } catch(e) { console.warn("Stats unavailable:", e); }
+}
+loadStats();
+setInterval(loadStats, 30000);
+</script>
+{% endblock %}

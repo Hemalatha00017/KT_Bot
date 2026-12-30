@@ -1,0 +1,25 @@
+# ── Web framework ─────────────────────────────
+fastapi
+uvicorn[standard]
+jinja2
+python-multipart
+
+# ── Configuration & validation ────────────────
+pydantic
+pydantic-settings
+python-dotenv
+
+# ── Database ──────────────────────────────────
+sqlalchemy
+
+# ── Speech-to-text ────────────────────────────
+faster-whisper
+
+# ── Retrieval (embeddings, vectors, keywords) ─
+sentence-transformers
+chromadb
+rank-bm25
+
+# ── Answer generation ─────────────────────────
+openai
+tenacity

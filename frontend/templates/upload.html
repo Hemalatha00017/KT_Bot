@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% block title %}KT Chatbot — Upload Recordings{% endblock %}
+
+{% block content %}
+<div class="kt-page">
+  <div class="kt-page-inner">
+    <div class="kt-panel">
+
+      <div class="mb-4">
+        <h1 class="kt-page-title">Upload Recordings</h1>
+        <p class="kt-page-subtitle">Upload KT video files. Audio extraction, transcription, and indexing start automatically.</p>
+      </div>
+
+      <!-- Drop zone -->
+      <div class="kt-card mb-4">
+        <div class="kt-drop-zone" id="drop-zone" onclick="document.getElementById('file-input').click()">
+          <i class="bi bi-cloud-arrow-up kt-drop-zone-icon"></i>
+          <div class="kt-drop-zone-title">Drop videos here or <strong>click to browse</strong></div>
+          <div class="kt-drop-zone-hint">mp4 &nbsp;·&nbsp; mkv &nbsp;·&nbsp; avi &nbsp;·&nbsp; mov</div>
+        </div>
+        <input type="file" id="file-input" multiple accept=".mp4,.mkv,.avi,.mov" style="display:none">
+
+        <div id="selected-files" style="display:none" class="mt-4">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <span class="kt-label">Selected files</span>
+            <button class="btn-kt-ghost btn-sm" onclick="clearSelection()">
+              <i class="bi bi-x-circle"></i> Clear
+            </button>
+          </div>
+          <div id="file-list" class="d-flex flex-column gap-2 mb-3"></div>
+          <button class="btn-kt-primary" id="upload-btn" onclick="startUpload()">
+            <i class="bi bi-cloud-upload"></i> Upload &amp; Process
+          </button>
+        </div>
+      </div>
+
+      <div id="alert-area" class="mb-3"></div>
+
+      <!-- Pipeline -->
+      <div class="kt-card mb-4">
+        <div class="kt-label mb-3">Processing pipeline</div>
+        <div class="d-flex gap-2 align-items-center flex-wrap">
+          <span class="status-badge status-uploaded"><span class="status-dot"></span>Uploaded</span>
+          <i class="bi bi-arrow-right muted" style="font-size:.75rem"></i>
+          <span class="status-badge status-extracting_audio"><span class="status-dot spinning"></span>Extracting audio</span>
+          <i class="bi bi-arrow-right muted" style="font-size:.75rem"></i>
+          <span class="status-badge status-transcribing"><span class="status-dot spinning"></span>Transcribing</span>
+          <i class="bi bi-arrow-right muted" style="font-size:.75rem"></i>
+          <span class="status-badge status-generating_embeddings"><span class="status-dot spinning"></span>Generating embeddings</span>
+          <i class="bi bi-arrow-right muted" style="font-size:.75rem"></i>
+          <span class="status-badge status-completed"><span class="status-dot"></span>Completed</span>
+        </div>
+      </div>
+
+      <!-- Recordings -->
+      <div class="kt-card">
+        <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+          <div>
+            <h2 class="kt-section-title">All Recordings</h2>
+            <p class="kt-section-subtitle mb-0">Auto-refreshes every 5 s while processing is active.</p>
+          </div>
+          <button class="btn-kt-ghost btn-sm" onclick="loadRecordings()">
+            <i class="bi bi-arrow-clockwise"></i> Refresh
+          </button>
+        </div>
+        <div id="recordings-wrap">
+          <div class="text-center py-4 muted" style="font-size:.9rem">
+            <i class="bi bi-hourglass-split" style="font-size:1.5rem;display:block;margin-bottom:.4rem"></i>
+            Loading…
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="/static/js/upload.js"></script>
+{% endblock %}

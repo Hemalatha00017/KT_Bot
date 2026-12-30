@@ -1,0 +1,28 @@
+# ── Secrets ───────────────────────────────────
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# ── Python ────────────────────────────────────
+__pycache__/
+*.py[cod]
+.pytest_cache/
+venv/
+.venv/
+
+# ── Runtime data (recordings, transcripts, DB) ─
+uploads/*
+!uploads/.gitkeep
+*.db
+
+# ── FFmpeg binaries (install separately) ──────
+ffmpeg/
+
+# ── IDE / OS / logs ───────────────────────────
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log

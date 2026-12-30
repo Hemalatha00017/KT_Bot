@@ -1,0 +1,108 @@
+{% extends "base.html" %}
+{% block title %}KT Chatbot — Chat{% endblock %}
+{% block main_class %}chat-main-reset{% endblock %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="/static/css/chat.css">
+{% endblock %}
+
+{% block content %}
+<div class="kt-chat-page">
+
+  <!-- Sidebar -->
+  <aside class="kt-chat-sidebar">
+    <div class="kt-sidebar-top">
+      <button class="kt-new-chat-btn" onclick="startNewChat()">
+        <i class="bi bi-plus-lg"></i> New Chat
+      </button>
+      <div class="kt-search-wrap">
+        <i class="bi bi-search"></i>
+        <input class="kt-search-input" type="text" placeholder="Search chats…" oninput="filterSessions(this.value)">
+      </div>
+    </div>
+
+    <div class="kt-session-scroll" id="session-scroll">
+      <div class="kt-session-group-label" id="group-today-label" style="display:none">Today</div>
+      <div id="session-list-today"></div>
+      <div class="kt-session-group-label" id="group-yesterday-label" style="display:none">Yesterday</div>
+      <div id="session-list-yesterday"></div>
+      <div class="kt-session-group-label" id="group-older-label" style="display:none">Older</div>
+      <div id="session-list-older"></div>
+      <div id="session-empty" style="display:none;padding:16px 4px">
+        <div style="font-size:.82rem;color:var(--muted)">No conversations yet. Start by asking a question.</div>
+      </div>
+    </div>
+
+    <div class="kt-sidebar-bottom">
+      <button class="btn-kt-danger" style="width:100%;justify-content:center" onclick="clearAllSessions()">
+        <i class="bi bi-trash3"></i> Clear all conversations
+      </button>
+      <div class="kt-session-id-box">
+        <div class="kt-session-id-label">Current session</div>
+        <div class="kt-session-id-row">
+          <div class="kt-session-id-val" id="session-display">—</div>
+          <button class="btn-kt-ghost btn-sm btn-icon" onclick="copySessionId()" title="Copy">
+            <i class="bi bi-copy"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main -->
+  <section class="kt-chat-main">
+
+    <div class="kt-chat-topbar">
+      <button class="kt-top-btn" onclick="copyEntireChat()">
+        <i class="bi bi-clipboard"></i> Copy chat
+      </button>
+      <button class="kt-top-btn" onclick="regenerateLastResponse()" id="regen-btn" style="display:none">
+        <i class="bi bi-arrow-repeat"></i> Regenerate
+      </button>
+      <button class="kt-top-btn danger" onclick="clearChat()">
+        <i class="bi bi-trash3"></i> Clear chat
+      </button>
+    </div>
+
+    <div class="kt-chat-messages" id="chat-messages">
+      <div class="kt-empty-state" id="chat-empty">
+        <div class="kt-empty-icon"><i class="bi bi-chat-dots"></i></div>
+        <div class="kt-empty-title">Ask anything from your KT recordings</div>
+        <div class="kt-empty-subtitle">
+          The chatbot searches your uploaded recordings and answers using verified content — with source citations and timestamps.
+        </div>
+      </div>
+    </div>
+
+    <div class="kt-chat-bottom">
+      <div class="kt-suggestion-row" id="suggestions">
+        <button class="kt-suggestion-chip" onclick="sendSuggestion(this)"><i class="bi bi-box-arrow-up-right"></i> How do I deploy the application?</button>
+        <button class="kt-suggestion-chip" onclick="sendSuggestion(this)"><i class="bi bi-gear-fill"></i> How do I configure Docker?</button>
+        <button class="kt-suggestion-chip" onclick="sendSuggestion(this)"><i class="bi bi-play-fill"></i> How do I start the project?</button>
+        <button class="kt-suggestion-chip" onclick="sendSuggestion(this)"><i class="bi bi-list-check"></i> What are the prerequisites?</button>
+        <button class="kt-suggestion-chip" onclick="sendSuggestion(this)"><i class="bi bi-database"></i> How do I run database migrations?</button>
+      </div>
+
+      <div class="kt-input-row">
+        <textarea id="chat-input" rows="1"
+          placeholder="Ask something from the KT recordings… (Enter to send)"
+          onkeydown="handleKeyDown(event)" oninput="autoResize(this)"
+          maxlength="2000" autocomplete="off"></textarea>
+        <button id="send-btn" onclick="sendMessage()" title="Send">
+          <i class="bi bi-arrow-up"></i>
+        </button>
+      </div>
+
+      <div class="kt-footer-note">
+        Answers are based solely on your uploaded KT recordings ·
+        Session: <span id="session-display-footer" style="font-family:var(--font-mono)">—</span>
+      </div>
+    </div>
+
+  </section>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="/static/js/chat.js"></script>
+{% endblock %}
