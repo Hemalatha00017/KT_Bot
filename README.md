@@ -22,6 +22,7 @@ Upload KT videos and ask questions in plain language. The chatbot answers only f
 - [Testing](#testing)
 - [Security](#security)
 - [Troubleshooting](#troubleshooting)
+- [License](#license)
 - [Author](#author)
 
 ## Features
@@ -206,6 +207,7 @@ KT_Bot/
 │   └── check_video_processing.py
 ├── tests/
 ├── uploads/               # Runtime data, not committed
+├── LICENSE
 ├── .env.example           # Template for your .env
 ├── requirements.txt
 ├── requirements-dev.txt
@@ -241,6 +243,10 @@ python scripts/check_video_processing.py
 | PowerShell blocks activation | Run `Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process` |
 | Model download fails | Check your connection, and SSL certificates if behind a corporate proxy |
 | Slow transcription | Use `WHISPER_MODEL_SIZE=base` or `tiny` |
+
+## License
+
+Released under the [MIT License](LICENSE). You may use, change and share this project, provided you keep the copyright and license notice.
 
 ## Author
 
